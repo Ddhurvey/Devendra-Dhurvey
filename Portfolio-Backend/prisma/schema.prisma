@@ -1,0 +1,283 @@
+// This is your Prisma schema file
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Admin User Model
+model Admin {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("admins")
+}
+
+// Hero Section
+model Hero {
+  id           String   @id @default(cuid())
+  name         String
+  tagline      String
+  description  String   @db.Text
+  roles        String[] // ["Web Developer", "Robotics Enthusiast"]
+  profileImage String
+  resumeUrl    String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("hero")
+}
+
+// About Section
+model About {
+  id          String   @id @default(cuid())
+  title       String
+  description String   @db.Text
+  age         Int
+  residence   String
+  address     String
+  freelance   Boolean  @default(true)
+  story       String   @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("about")
+}
+
+// Services
+model Service {
+  id          String   @id @default(cuid())
+  title       String
+  description String   @db.Text
+  icon        String // Icon name or URL
+  order       Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("services")
+}
+
+// Skills
+model Skill {
+  id         String   @id @default(cuid())
+  name       String
+  category   String // "technical", "soft", "tools"
+  percentage Int      @default(0)
+  icon       String?
+  order      Int      @default(0)
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("skills")
+}
+
+// Projects
+model Project {
+  id          String   @id @default(cuid())
+  title       String
+  description String   @db.Text
+  image       String
+  category    String // "web", "python", "robotics"
+  techStack   String[] // ["React", "Node.js", "MongoDB"]
+  liveUrl     String?
+  githubUrl   String?
+  featured    Boolean  @default(false)
+  order       Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("projects")
+}
+
+// Experience
+model Experience {
+  id          String   @id @default(cuid())
+  title       String
+  company     String
+  location    String?
+  description String   @db.Text
+  startDate   DateTime
+  endDate     DateTime?
+  isCurrent   Boolean  @default(false)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("experiences")
+}
+
+// Education
+model Education {
+  id          String   @id @default(cuid())
+  degree      String
+  institution String
+  location    String?
+  description String?  @db.Text
+  startDate   DateTime
+  endDate     DateTime?
+  isCurrent   Boolean  @default(false)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("education")
+}
+
+// Pricing Plans
+model PricingPlan {
+  id          String   @id @default(cuid())
+  name        String
+  description String   @db.Text
+  price       Float
+  currency    String   @default("USD")
+  duration    String   @default("project") // "hourly", "project", "monthly"
+  features    String[] // ["Feature 1", "Feature 2"]
+  isPopular   Boolean  @default(false)
+  isActive    Boolean  @default(true)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("pricing_plans")
+}
+
+// Testimonials
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  role      String
+  company   String?
+  content   String   @db.Text
+  rating    Int      @default(5)
+  image     String?
+  isActive  Boolean  @default(true)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("testimonials")
+}
+
+// Blog Posts
+model BlogPost {
+  id          String    @id @default(cuid())
+  title       String
+  slug        String    @unique
+  excerpt     String    @db.Text
+  content     String    @db.Text
+  coverImage  String
+  category    String
+  tags        String[]
+  author      String    @default("Devendra Dhurvey")
+  isPublished Boolean   @default(false)
+  publishedAt DateTime?
+  views       Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  comments    Comment[]
+
+  @@map("blog_posts")
+}
+
+// Blog Comments
+model Comment {
+  id         String    @id @default(cuid())
+  name       String
+  email      String
+  content    String    @db.Text
+  isApproved Boolean   @default(false)
+  postId     String
+  post       BlogPost  @relation(fields: [postId], references: [id], onDelete: Cascade)
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@map("comments")
+}
+
+// Contact Information
+model ContactInfo {
+  id        String   @id @default(cuid())
+  email     String
+  phone     String
+  address   String
+  mapUrl    String?
+  linkedin  String?
+  github    String?
+  twitter   String?
+  instagram String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("contact_info")
+}
+
+// Contact Form Submissions
+model ContactSubmission {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String?
+  message   String   @db.Text
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("contact_submissions")
+}
+
+// Site Settings
+model SiteSettings {
+  id                String   @id @default(cuid())
+  siteName          String
+  siteDescription   String   @db.Text
+  siteKeywords      String[]
+  metaTitle         String
+  metaDescription   String   @db.Text
+  ogImage           String?
+  faviconUrl        String?
+  logoUrl           String?
+  theme             String   @default("system") // "light", "dark", "system"
+  enableMaintenance Boolean  @default(false)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@map("site_settings")
+}
+
+// Analytics
+model PageView {
+  id        String   @id @default(cuid())
+  page      String
+  userAgent String?
+  ip        String?
+  createdAt DateTime @default(now())
+
+  @@map("page_views")
+}
+
+// Fun Facts / Stats
+model Stat {
+  id        String   @id @default(cuid())
+  label     String
+  value     Int
+  icon      String
+  suffix    String?  @default("")
+  order     Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("stats")
+}

@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+
+# Disallow admin routes
+Disallow: /admin
+Disallow: /api/admin
+
+# Allow public API routes
+Allow: /api/projects
+Allow: /api/services
+Allow: /api/skills
+Allow: /api/testimonials
+Allow: /api/contact
+
+# Sitemap
+Sitemap: https://devendradhurvey.com/sitemap.xml
